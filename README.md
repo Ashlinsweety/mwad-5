@@ -39,10 +39,129 @@ Use setInterval to call the nextImage() function at regular intervals.
 Clean up the interval when the component unmounts using clearInterval to prevent memory leaks.
 
 ## PROGRAM
+```
+app.jsx:
+import React, { useState, useEffect } from "react";
 
+function App() {
+  const images = [
+    "/images/image1.svg",
+    "/images/image2.svg",
+    "/images/image3.svg"
+  ];
+
+  const [currentIndex, setCurrentIndex] = useState(0);
+
+  function nextImage() {
+    setCurrentIndex((currentIndex + 1) % images.length);
+  }
+
+  function previousImage() {
+    setCurrentIndex((currentIndex - 1 + images.length) % images.length);
+  }
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentIndex((index) => (index + 1) % images.length);
+    }, 3000);
+
+    return () => clearInterval(timer);
+  }, [images.length]);
+
+  return (
+    <div className="container">
+      <h1>Image Carousel</h1>
+      <div className="carousel">
+        <img src={images[currentIndex]} alt={"Slide " + (currentIndex + 1)} />
+        <div className="controls">
+          <button onClick={previousImage}>Previous</button>
+          <span>{currentIndex + 1} / {images.length}</span>
+          <button onClick={nextImage}>Next</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default App;
+main.jsx:
+import React from "react";
+import ReactDOM from "react-dom/client";
+import App from "./App";
+import "./style.css";
+
+ReactDOM.createRoot(document.getElementById("root")).render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>
+);
+style.css:
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f2f4f8;
+}
+
+.container {
+  text-align: center;
+  padding: 35px 15px;
+}
+
+h1 {
+  color: #222;
+}
+
+.carousel {
+  width: min(650px, 95%);
+  margin: 25px auto;
+  padding: 15px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.15);
+}
+
+.carousel img {
+  display: block;
+  width: 100%;
+  height: 340px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 22px;
+  margin-top: 18px;
+}
+
+button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 6px;
+  background: #2457a6;
+  color: white;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+button:hover {
+  background: #173d78;
+}
+
+.controls span {
+  font-weight: bold;
+}
+```
 
 ## OUTPUT
-
+![alt text](<Screenshot 2026-12-09 111201.png>)
+![alt text](<Screenshot 2026-12-09 111223.png>)
 
 ## RESULT
 The program for creating Image Carousel using React is executed successfully.
